@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King F3 Nutrição</title>
+    <style>
+        /* RESET E CONFIGURAÇÕES BASICAS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* CONTAINER DO APP (TELA DE CELULAR) */
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* LOGO E CABEÇALHO */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 10px;
+        }
+
+        /* Representação minimalista da sua logo em CSS */
+        .logo-placeholder {
+            font-size: 50px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            border-bottom: 3px solid #ffffff;
+            display: inline-block;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        
+        .logo-sub {
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #aaaaaa;
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* TELAS (ESCONDIDAS POR PADRÃO, EXCETO A HOME) */
+        .page {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* BOTÕES DA HOME */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-menu {
+            background-color: #111111;
+            color: #ffffff;
+            border: 1px solid #333333;
+            padding: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-menu:active {
+            background-color: #222222;
+            border-color: #ffffff;
+        }
+
+        .btn-menu::after {
+            content: '→';
+            font-size: 18px;
+        }
+
+        /* BOTÃO VOLTAR */
+        .btn-back {
+            background: none;
+            border: none;
+            color: #aaaaaa;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 0;
+        }
+
+        /* ESTILIZAÇÃO DO CONTEÚDO */
+        h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffffff;
+            padding-left: 10px;
+            text-transform: uppercase;
+        }
+
+        .card {
+            background-color: #111111;
+            border: 1px solid #222222;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #bbbbbb;
+            line-height: 1.4;
+        }
+
+        /* SELEÇÃO DE ABAS (DIETA) */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background-color: #111111;
+            border: 1px solid #333333;
+            color: #888888;
+            padding: 10px 5px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active {
+            background-color: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ÁREA MOTIVACIONAL */
+        .quote-box {
+            background-color: #111111;
+            border-left: 4px solid #ffffff;
+            padding: 30px 20px;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        #quote-text {
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .btn-next-quote {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div class="header">
+            <div class="logo-placeholder">F3</div>
+            <div class="logo-sub">King</div>
+            <div class="app-title">King F3 Nutrição</div>
+        </div>
+
+        <div id="home-page" class="page active">
+            <div class="menu-grid">
+                <button class="btn-menu" onclick="navigateTo('dieta-page')">Opções de Dieta</button>
+                <button class="btn-menu" onclick="navigateTo('alimentos-page')">Alimentos Baratos</button>
+                <button class="btn-menu" onclick="navigateTo('treino-page')">Treino em Casa</button>
+                <button class="btn-menu" onclick="navigateTo('motivacao-page')">Mentalidade Mamba</button>
+            </div>
+        </div>
+
+        <div id="dieta-page" class="page">
+            <button class="btn-back" onclick="navigateTo('home-page')">← Voltar ao Início</button>
+            <h2>Planos de Dieta</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('ganho')">Ganho de Peso</button>
+                <button class="tab-btn" onclick="switchTab('perda')">Perda de Gordura</button>
+                <button class="tab-btn" onclick="switchTab('manutencao')">Manutenção</button>
+            </div>
+
+            <div id="ganho" class="tab-content active">
+                <div class="card">
+                    <h3>Foco: Superávit Calórico</h3>
+                    <p>Consumir mais calorias do que gasta. Foque em refeições densas em nutrientes para construir massa magra sem acumular gordura excessiva.</p>
+                </div>
+                <div class="card">
+                    <h3>Recomendação</h3>
+                    <p>Faça de 4 a 5 refeições por dia. Aumente as porções de carboidratos bons (arroz, aveia) e mantenha a proteína alta (frango, ovos).</p>
+                </div>
+            </div>
+
+            <div id="perda" class="tab-content">
+                <div class="card">
+                    <h3>Foco: Déficit Calórico</h3>
+                    <p>Consumir menos calorias do que gasta. O segredo é manter a proteína alta para proteger os músculos enquanto o corpo queima a gordura.</p>
+                </div>
+                <div class="card">
+                    <h3>Recomendação</h3>
+                    <p>Priorize vegetais e alimentos volumosos com pouca caloria para manter a saciedade. Reduza açúcares e frituras.</p>
+                </div>
+            </div>
+
+            <div id="manutencao" class="tab-content">
+                <div class="card">
+                    <h3>Foco: Equilíbrio Energético</h3>
+                    <p>Consumir a mesma quantidade de calorias que o seu corpo gasta. Ideal para consolidação de resultados ou recomposição corporal leve.</p>
+                </div>
+                <div class="card">
+                    <h3>Recomendação</h3>
+                    <p>Mantenha a constância nos horários e ajuste as porções de acordo com o espelho e sua disposição nos treinos.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="alimentos-page" class="page">
+            <button class="btn-back" onclick="navigateTo('home-page')">← Voltar ao Início</button>
+            <h2>Alimentos Baratos</h2>
+            
+            <div class="card">
+                <h3>Ovos Inteiros</h3>
+                <p>Excelente fonte de proteína e gorduras boas. Versátil e com alto valor biológico.</p>
+            </div>
+            <div class="card">
+                <h3>Filé de Frango</h3>
+                <p>A proteína mais limpa e acessível para bater as metas diárias de macros.</p>
+            </div>
+            <div class="card">
+                <h3>Aveia em Flocos</h3>
+                <p>Carboidrato de digestão gradual, rico em fibras, ótimo para shakes ou mingau.</p>
+            </div>
+            <div class="card">
+                <h3>Arroz Branco/Integral</h3>
+                <p>A base de energia mais barata e eficiente para os seus treinos.</p>
+            </div>
+            <div class="card">
+                <h3>Banana</h3>
+                <p>Ótima opção de carbo rápido pré-treino, rica em potássio e barata o ano todo.</p>
+            </div>
+        </div>
+
+        <div id="treino-page" class="page">
+            <button class="btn-back" onclick="navigateTo('home-page')">← Voltar ao Início</button>
+            <h2>Treino Base em Casa</h2>
+            
+            <div class="card">
+                <h3>1. Flexões de Braço</h3>
+                <p><strong>3 a 4 séries de 10 a 15 repetições.</strong><br>Foco no peitoral, tríceps e ombros. Apoie os joelhos se necessário.</p>
+            </div>
+            <div class="card">
+                <h3>2. Agachamento Livre</h3>
+                <p><strong>4 séries de 15 a 20 repetições.</strong><br>Foco em pernas e glúteos. Desça controladamente mantendo a postura firme.</p>
+            </div>
+            <div class="card">
+                <h3>3. Prancha Abdominal</h3>
+                <p><strong>3 séries de 30 a 60 segundos.</strong><br>Fortalecimento do core e estabilidade do corpo.</p>
+            </div>
+            <div class="card">
+                <h3>4. Avanço / Passada</h3>
+                <p><strong>3 séries de 12 repetições (cada perna).</strong><br>Excelente para força unilateral e equilíbrio.</p>
+            </div>
+        </div>
+
+        <div id="motivacao-page" class="page">
+            <button class="btn-back" onclick="navigateTo('home-page')">← Voltar ao Início</button>
+            <h2>Mentalidade</h2>
+            
+            <div class="quote-box">
+                <p id="quote-text">"A disciplina vai te levar a lugares onde a motivação não consegue."</p>
+                <button class="btn-next-quote" onclick="generateQuote()">Próxima Frase</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Sistema simples de navegação entre telas
+        function navigateTo(pageId) {
+            // Esconde todas as páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Mostra a página selecionada
+            document.getElementById(pageId).classList.add('active');
+            
+            // Rola para o topo automaticamente ao mudar de tela
+            window.scrollTo(0, 0);
+        }
+
+        // Sistema de Abas da tela de Dieta
+        function switchTab(tabId) {
+            // Remove classe ativa dos botões das abas
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Remove classe ativa dos conteúdos das abas
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Ativa o botão e o conteúdo correto
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Banco de frases motivacionais
+        const quotes = [
+            "A disciplina vai te levar a lugares onde a motivação não consegue.",
+            "O rei da selva não é o maior, nem o mais rápido. É o que tem mais atitude.",
+            "Resultados demoram, mas aparecem. Não pare no meio do caminho.",
+            "Seu corpo é o reflexo dos seus hábitos diários. Escolha vencer hoje.",
+            "Treine enquanto eles dormem, alimente-se enquanto eles inventam desculpas.",
+            "F3: Foco, Força e Fé no processo. O shape é consequência."
+        ];
+
+        function generateQuote() {
+            const textElement = document.getElementById('quote-text');
+            const currentIndex = quotes.indexOf(textElement.innerText);
+            
+            let nextIndex = Math.floor(Math.random() * quotes.length);
+            
+            // Evita repetir a mesma frase em seguida
+            while (nextIndex === currentIndex) {
+                nextIndex = Math.floor(Math.random() * quotes.length);
+            }
+            
+            textElement.innerText = quotes[nextIndex];
+        }
+    </script>
+</body>
+</html>
